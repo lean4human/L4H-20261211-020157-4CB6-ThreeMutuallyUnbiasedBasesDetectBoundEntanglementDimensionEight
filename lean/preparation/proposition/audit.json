@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "恰有零、一、二三个基号，每个基恰含八列，端点列均包含在内。",
+      "clause": "basis_family",
+      "conclusion": "这一条确定完整候选基族，后续见证以该族与同一个所选移位构造。",
+      "definitions": "基向量取作八阶复矩阵的列，酉性保证其构成正交归一基。",
+      "dependencies": "列正交归一性由 Mathlib 的矩阵酉群条件表达，固定计算基由单位矩阵表达。",
+      "hypotheses": "零号矩阵等于恒等矩阵，因而零号基为计算基，和原文选法相同。",
+      "nonvacuity": "八维存在相互无偏基族，可由完备族选出三个，并选择坐标使其首基为计算基。",
+      "quantifiers": "存在一个按三个指标编序的基族，每个基矩阵均须满足酉群成员条件。",
+      "scope_and_credit": "三基和八维来自档案的确切子问，计算基约定来自论文第二节。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "列号可以相同，只有基号相同的组合免于无偏性约束。",
+      "clause": "pairwise_unbiasedness",
+      "conclusion": "复数内积的范数平方等于实数八分之一，符合论文第一节的归一化。",
+      "definitions": "第一基的共轭转置乘第二基，其相应元素是所选两列的复内积。",
+      "dependencies": "使用 Mathlib 的共轭转置、矩阵乘法和复范数，并按第一节定义解释。",
+      "hypotheses": "每列均来自上述酉矩阵，两个基的编号须互异才施加无偏性等式。",
+      "nonvacuity": "互异的基号和八个列号都存在，内积等式实际约束每对不同基。",
+      "quantifiers": "对所有不同的基号以及所有两基的列号配对检查重叠。",
+      "scope_and_credit": "定义由论文给出，分母八由 Trureturing 档案限定的局部维数确定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零移位、四移位和从七加一回绕到零都由同一个模八规则处理。",
+      "clause": "modular_shift",
+      "conclusion": "每个计算基投影配对第一位置与加所选移位的第二位置。",
+      "definitions": "八元有限类型编码模八剩余类，计算基投影的第二个位置使用有限类型加法。",
+      "dependencies": "模运算由有限类型的加法给出。论文第二节在构造见证时按模取移位。",
+      "hypotheses": "计算基已固定，移位的定义域覆盖所有八个剩余类。",
+      "nonvacuity": "有限移位域有八个元素，其中正移位提供实际候选，仍须检验具体见证的期望。",
+      "quantifiers": "先选基族，再存在选取一个模八移位和一个态供见证检验。",
+      "scope_and_credit": "移位规则取自论文第二节。待审核子问允许依其定义选择移位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个非计算基的每个端点列都参与，零号基单独形成移位计算基项。",
+      "clause": "column_projector",
+      "conclusion": "所得投影用于第一张量因子，而对应第二因子按计算基取逐项共轭。",
+      "definitions": "以同一列向量和它的逐坐标共轭作外积，得到原稿中的列投影。",
+      "dependencies": "Mathlib 的向量外积和逐项共轭分别对应 Lean 的 vecMulVec 与 star。",
+      "hypotheses": "基矩阵为酉矩阵，故用来构造投影的列向量已归一且非零。",
+      "nonvacuity": "酉基的每列确实得到秩一投影，定义可用于任意满足前提的候选基族。",
+      "quantifiers": "对每个基号和每个列号都按同一规则定义投影，见证选取非零基号。",
+      "scope_and_credit": "投影及第二因子的共轭约定出自论文第二节的部分转置公式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "筛选基号只排除零，所有列号均求和。移位在有限类型中回绕，不改变求和项数。",
+      "clause": "witness",
+      "conclusion": "Lean 的两个减项分别为计算乘积基上的单点投影和非零基号的逐列 Kronecker 积。",
+      "definitions": "将论文式四部分转置并取局部维数八、基数三，得到八分之十倍恒等算符减去两个投影和。",
+      "dependencies": "论文第二节式四及其上方的部分转置公式给出构造，式三给出可分态界。",
+      "hypotheses": "首基固定，其他两组基按相同列号形成张量投影，第二因子沿计算基取共轭。",
+      "nonvacuity": "给定基族和模八移位即可定义见证，负期望要由同一个候选密度矩阵达成。",
+      "quantifiers": "对选定的基族和移位生成一个见证。计算基求和有八项，其他两基各有八项。",
+      "scope_and_credit": "论文作者定义一般见证，八维三基子问的参数由 Trureturing 档案指定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "秩亏或有零特征值的态仍可满足半正定条件，零矩阵无法满足迹为一。",
+      "clause": "ppt_density",
+      "conclusion": "三个合取条件保留了原稿中的原态半正定、迹为一及部分转置半正定。",
+      "definitions": "正半定与单位迹规定密度矩阵，第二系统部分转置仍半正定规定 PPT。",
+      "dependencies": "Mathlib 的矩阵半正定和矩阵迹给出态的条件，目标通过显式指标交换定义部分转置。",
+      "hypotheses": "态的行列使用有序指标对，原态与部分转置在同一乘积基中检查半正定性。",
+      "nonvacuity": "按矩阵维数归一的单位矩阵同时满足半正定、归一化和 PPT 约束。",
+      "quantifiers": "同一个存在量化的双系统复矩阵须同时满足归一化和两项半正定要求。",
+      "scope_and_credit": "PPT 是原论文的检测对象，也是档案八维三基子问保留的态域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "计算乘积基的对角元素保留，原稿和 Lean 都包含所有非对角行列组合。",
+      "clause": "partial_transpose",
+      "conclusion": "所得矩阵正是密度态条件中接受半正定检查的第二系统部分转置。",
+      "definitions": "每项仅互换行列指标对中的第二个坐标，第一坐标各自留在原来的位置。",
+      "dependencies": "定义使用矩阵到复数的逐项取值，与论文第二节及第五节式二十六的约定一致。",
+      "hypotheses": "原态和部分转置均以两个八元索引的有序对作为行列指标。",
+      "nonvacuity": "八元索引包含不同的第二坐标，交换对非对角元素有实质意义。",
+      "quantifiers": "在该态全部行列指标及其各自的两个坐标上定义矩阵元素。",
+      "scope_and_credit": "部分转置的坐标约定归于论文，冻结目标把它直接写成指标交换。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰为零的期望不通过检测。半正定态或移位的端点仍按同一个严格判据处理。",
+      "clause": "negative_expectation",
+      "conclusion": "严格小于零忠实表达正向存在性命题，论文式三所给上界推出符合条件的态有纠缠。",
+      "definitions": "期望以见证乘密度矩阵之迹的实部表示，两者都是相同指标域上的 Hermitian 矩阵。",
+      "dependencies": "使用复数迹的实部进行实数比较，纠缠判据依靠论文式三的可分态上界。",
+      "hypotheses": "参与乘积的是已构造的部分转置见证与原态，原态本身另经归一化和 PPT 检查。",
+      "nonvacuity": "态条件本身可满足，严格负期望还须由针对八维三基的候选展示。",
+      "quantifiers": "同一存在基族、移位和态组成的候选必须满足严格不等式。",
+      "scope_and_credit": "档案提出八维三基的检测问题。论文定义检测方向，四基反例给出母题的上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05280da4da51211a2519b1324167b085a9d571e6349eb231f86216e51a89030d",
+  "repository": "lean4human/L4H-20261211-020157-4CB6-ThreeMutuallyUnbiasedBasesDetectBoundEntanglementDimensionEight",
+  "reviewer_operation": "site-review-w8DuZwtrpVd4QmmDpbiJSMMyBK7dATfUthH1cyHAhY8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐条比对固定档案 Triage 第 172 至 174 行、论文第二节式二至式四、冻结中英题面、定义和 Lean。完整命题包含八维恰好三组基、计算基、全部跨基列对的无偏性、模八移位、部分转置见证、归一 PPT 态及严格负迹。所录方向是检测实例的存在性。论文第九节归属一般最小值问题，档案归属此条子问，四基结果为母题反例与八维上界。",
+  "source_digest": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0",
+  "target_id": "proposition"
+}

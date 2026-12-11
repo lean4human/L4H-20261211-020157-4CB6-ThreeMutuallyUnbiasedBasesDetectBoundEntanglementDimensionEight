@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $B_\\alpha=(u_{\\alpha i})_{i=0}^7$ for $\\alpha\\in\\{0,1,2\\}$. The computational basis $B_0=(e_i)_{i=0}^7$ is fixed, and each $B_\\alpha$ is orthonormal. Mutual unbiasedness means",
+      "id": "basis_family",
+      "lean_fragment": "  ∃ U : Fin 3 → Matrix (Fin 8) (Fin 8) ℂ,\n    (∀ α, U α ∈ Matrix.unitaryGroup (Fin 8) ℂ) ∧\n    U 0 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|\\langle u_{\\alpha i},u_{\\beta j}\\rangle|^2=\\frac18\\quad(\\alpha\\ne\\beta,\\ 0\\le i,j<8).$$",
+      "id": "pairwise_unbiasedness",
+      "lean_fragment": "    (∀ α β, α ≠ β → ∀ i j, ‖((U α)ᴴ * U β) i j‖ ^ 2 = 1 / (8 : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For local dimension $d=8$, does there exist a family $\\mathcal M_3=(B_0,B_1,B_2)$ of three pairwise mutually unbiased orthonormal bases of $\\mathbb C^8$, a shift $s\\in\\mathbb Z/8\\mathbb Z$, and a density matrix $\\rho$ on $\\mathbb C^8\\otimes\\mathbb C^8$ with positive partial transpose such that",
+      "id": "modular_shift",
+      "lean_fragment": "    ∃ s : Fin 8, ∃ ρ : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ,\n      let P (α : Fin 3) (i : Fin 8) : Matrix (Fin 8) (Fin 8) ℂ :=\n        Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i))\n      let W : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ :=\n        (10 / 8 : ℂ) • 1 -\n          (∑ l : Fin 8, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $P_{\\alpha i}=u_{\\alpha i}u_{\\alpha i}^{*}$, where the star denotes conjugate transpose. In the computational basis let $\\overline{P_{\\alpha i}}$ denote entrywise complex conjugation. The partial transpose of the witness in Section II, equation (4), at this dimension and family size is",
+      "id": "column_projector",
+      "lean_fragment": "      let P (α : Fin 3) (i : Fin 8) : Matrix (Fin 8) (Fin 8) ℂ :=\n        Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\n W^\\Gamma(\\mathcal M_3,s)={}&\\frac{10}{8}I_{64}\n -\\sum_{\\ell=0}^7(e_\\ell e_\\ell^*)\\otimes(e_{\\ell+s}e_{\\ell+s}^*)\\\\\n &-\\sum_{\\alpha=1}^{2}\\sum_{i=0}^7 P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}}.\n\\end{aligned}$$\nAddition in the computational term is modulo eight. The state is required to satisfy",
+      "id": "witness",
+      "lean_fragment": "      let W : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ :=\n        (10 / 8 : ℂ) • 1 -\n          (∑ l : Fin 8, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n          ∑ α ∈ (Finset.univ : Finset (Fin 3)).filter (fun α => α.val ≠ 0),\n            ∑ i : Fin 8, Matrix.kronecker (P α i) ((P α i).map (star : ℂ → ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\rho\\succeq0,\\qquad \\operatorname{Tr}(\\rho)=1,\\qquad \\rho^\\Gamma\\succeq0,$$",
+      "id": "ppt_density",
+      "lean_fragment": "      ρ.PosSemidef ∧ ρ.trace = 1 ∧ ρΓ.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the second-factor partial transpose in the computational product basis has entries\n$$\\rho^\\Gamma_{(i,j),(k,l)}=\\rho_{(i,l),(k,j)}\\qquad(0\\le i,j,k,l<8).$$",
+      "id": "partial_transpose",
+      "lean_fragment": "      let ρΓ : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ :=\n        fun (i, j) (k, l) => ρ (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?$$\nUse the shifted witness of Bae, Bera, Chruściński, Hiesmayr and McNulty defined below.",
+      "id": "negative_expectation",
+      "lean_fragment": "      ρ.PosSemidef ∧ ρ.trace = 1 ∧ ρΓ.PosSemidef ∧\n        (Matrix.trace (W * ρ)).re < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3c96c5e9b6e669db77e3c2e0eae05ce13c5d989",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for exactly three mutually unbiased bases in local dimension eight, a modular shift and a density matrix with positive partial transpose on which the witness has strictly negative expectation.",
+      "credit": "Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty defined the shifted witness and asked for the general minimum. The Trureturing dossier identifies the dimension eight question about three bases and records the certified four-basis upper bound.",
+      "motivation": "Finding a detecting triple in local dimension eight would lower the known upper bound of four on the number of measurement bases needed by this shifted witness.",
+      "statement": "For local dimension $d=8$, does there exist a family $\\mathcal M_3=(B_0,B_1,B_2)$ of three pairwise mutually unbiased orthonormal bases of $\\mathbb C^8$, a shift $s\\in\\mathbb Z/8\\mathbb Z$, and a density matrix $\\rho$ on $\\mathbb C^8\\otimes\\mathbb C^8$ with positive partial transpose such that\n$$\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?$$\nUse the shifted witness of Bae, Bera, Chruściński, Hiesmayr and McNulty defined below.",
+      "title": "Can three mutually unbiased bases detect bound entanglement in dimension eight?"
+    },
+    "zh": {
+      "contribution": "本题把档案中的存在性问题形式化，要求在八维空间选取三组相互无偏基、一个模八移位和一个部分转置半正定的密度矩阵，使见证期望严格为负。",
+      "credit": "Joonwoo Bae、Anindita Bera、Dariusz Chruściński、Beatrix C. Hiesmayr 和 Daniel McNulty 定义了移位见证并提出一般最小基数问题。Trureturing 档案明确提出八维三基子问，并记录给出上界四的构造。",
+      "motivation": "若能在局部维数为八时用三组相互无偏基检测束缚纠缠，就能把此移位见证所需测量基数的已知上界从四降到三。",
+      "statement": "设局部维数 $d=8$。是否存在 $\\mathbb C^8$ 中三组两两相互无偏的标准正交基 $\\mathcal M_3=(B_0,B_1,B_2)$、一个移位 $s\\in\\mathbb Z/8\\mathbb Z$ 以及 $\\mathbb C^8\\otimes\\mathbb C^8$ 上部分转置为正的密度矩阵 $\\rho$，使得\n$$\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?$$\n采用下文定义的 Bae、Bera、Chruściński、Hiesmayr 和 McNulty 的移位见证算符。",
+      "title": "八维系统中的三组相互无偏基能否检测束缚纠缠？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020157-4CB6-ThreeMutuallyUnbiasedBasesDetectBoundEntanglementDimensionEight",
+  "review_scope": {
+    "boundary_cases": "移位域含零与四，允许半正定态及其部分转置有零特征值，期望为零时严格检测条件失败。定理一的充分条件另有移位与基数限制。",
+    "correspondence": {
+      "conclusion": "同一个所选基族、移位和态须使见证乘态之迹的实部严格小于零。论文式三的可分态界赋予此不等式纠缠检测的含义。",
+      "correspondence": "三个八阶酉矩阵编码带编号的基，全部不同基的列对均接受无偏性检查。复矩阵的乘积类型编码系统划分，见证和部分转置逐项使用冻结原稿的约定。",
+      "definitions": "列向量给出酉基，计算基为单位矩阵。见证采用按模八移位的计算基投影、其余两基的张量投影和八分之十的恒等算符项。第二系统按计算乘积基作部分转置。",
+      "hypotheses": "三组基均正交归一且两两无偏。态在八维空间的二重张量积上半正定，迹为一，第二系统部分转置仍半正定。",
+      "reviewer": "site-review-w8DuZwtrpVd4QmmDpbiJSMMyBK7dATfUthH1cyHAhY8",
+      "scope": "命题判断八维恰好三基的存在性。四基定理否证猜想一的必要性并给出已知上界四，三基时见证的系数与求和范围随基数改变。",
+      "source_statement": "固定 Trureturing 档案 Triage 第 172 至 174 行提出八维三基存在性子问。论文第九节第八页提出一般最小基数问题，第二节定义检测所用的同一族见证。"
+    },
+    "dependencies": "目标通过 Mathlib 的复矩阵、酉群、矩阵迹与半正定谓词表达。物理解释依赖论文第二节式三和式四。固定四基声明提供母题反例及已知上界。",
+    "domains": "基号覆盖零至二，列号与模八移位覆盖零至七。态、见证及部分转置是以两个八元索引的有序对作行列标记的复矩阵。",
+    "nonvacuity": "八是素数幂，论文第一节记载此类维数存在完备的相互无偏基，可选出三基并把首基设为计算基。归一的单位矩阵满足态约束。严格负期望仍须由同一候选态实现。",
+    "preparer": "site-publication-b3c96c5e9b6e669db77e3c2e0eae05ce13c5d989",
+    "reviewer": "site-review-w8DuZwtrpVd4QmmDpbiJSMMyBK7dATfUthH1cyHAhY8",
+    "source_sha256": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0",
+    "target_digest": "e55436fe0a22816cc9a265d56a732f8a0096a3f0052993690d94b634c4a70a42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Trureturing"
+    ],
+    "locator": "Trureturing, Four MUBs detect a PPT state in dimension eight, fixed dossier, Triage, lines 172 to 174, the question about three bases in dimension eight. The general minimum question is in Section IX, page eight of the cited paper.",
+    "path": "README.md",
+    "prior_credit": "Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty posed the general minimum question and defined the shifted witness. The Trureturing dossier records the three-basis follow-up and the four-basis construction that supplies an upper bound of four.",
+    "revision": "b3c96c5e9b6e669db77e3c2e0eae05ce13c5d989",
+    "sha256": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0"
+  },
+  "source_digest": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0",
+  "sources": {
+    "README.md": {
+      "sha256": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∃ U : Fin 3 → Matrix (Fin 8) (Fin 8) ℂ,\n    (∀ α, U α ∈ Matrix.unitaryGroup (Fin 8) ℂ) ∧\n    U 0 = 1 ∧\n    (∀ α β, α ≠ β → ∀ i j, ‖((U α)ᴴ * U β) i j‖ ^ 2 = 1 / (8 : ℝ)) ∧\n    ∃ s : Fin 8, ∃ ρ : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ,\n      let P (α : Fin 3) (i : Fin 8) : Matrix (Fin 8) (Fin 8) ℂ :=\n        Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i))\n      let W : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ :=\n        (10 / 8 : ℂ) • 1 -\n          (∑ l : Fin 8, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n          ∑ α ∈ (Finset.univ : Finset (Fin 3)).filter (fun α => α.val ≠ 0),\n            ∑ i : Fin 8, Matrix.kronecker (P α i) ((P α i).map (star : ℂ → ℂ))\n      let ρΓ : Matrix (Fin 8 × Fin 8) (Fin 8 × Fin 8) ℂ :=\n        fun (i, j) (k, l) => ρ (i, l) (k, j)\n      ρ.PosSemidef ∧ ρ.trace = 1 ∧ ρΓ.PosSemidef ∧\n        (Matrix.trace (W * ρ)).re < 0\n",
+    "state": "preparing",
+    "target_digest": "e55436fe0a22816cc9a265d56a732f8a0096a3f0052993690d94b634c4a70a42"
+  },
+  "target_id": "proposition"
+}

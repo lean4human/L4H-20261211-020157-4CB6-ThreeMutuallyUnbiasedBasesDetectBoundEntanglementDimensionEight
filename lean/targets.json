@@ -24,6 +24,30 @@
           "value": "本题研究在局部维数为八时，移位见证算符能否仅用三组测量基检测某个 PPT 纠缠态。肯定答案将把已知最小基数的上界从四降至三或更低，否定答案则排除所有三基族与所有模移位。"
         }
       },
+      "review": {
+        "boundary_cases": "移位域含零与四，允许半正定态及其部分转置有零特征值，期望为零时严格检测条件失败。定理一的充分条件另有移位与基数限制。",
+        "correspondence": {
+          "conclusion": "同一个所选基族、移位和态须使见证乘态之迹的实部严格小于零。论文式三的可分态界赋予此不等式纠缠检测的含义。",
+          "correspondence": "三个八阶酉矩阵编码带编号的基，全部不同基的列对均接受无偏性检查。复矩阵的乘积类型编码系统划分，见证和部分转置逐项使用冻结原稿的约定。",
+          "definitions": "列向量给出酉基，计算基为单位矩阵。见证采用按模八移位的计算基投影、其余两基的张量投影和八分之十的恒等算符项。第二系统按计算乘积基作部分转置。",
+          "hypotheses": "三组基均正交归一且两两无偏。态在八维空间的二重张量积上半正定，迹为一，第二系统部分转置仍半正定。",
+          "reviewer": "site-review-w8DuZwtrpVd4QmmDpbiJSMMyBK7dATfUthH1cyHAhY8",
+          "scope": "命题判断八维恰好三基的存在性。四基定理否证猜想一的必要性并给出已知上界四，三基时见证的系数与求和范围随基数改变。",
+          "source_statement": "固定 Trureturing 档案 Triage 第 172 至 174 行提出八维三基存在性子问。论文第九节第八页提出一般最小基数问题，第二节定义检测所用的同一族见证。"
+        },
+        "dependencies": "目标通过 Mathlib 的复矩阵、酉群、矩阵迹与半正定谓词表达。物理解释依赖论文第二节式三和式四。固定四基声明提供母题反例及已知上界。",
+        "domains": "基号覆盖零至二，列号与模八移位覆盖零至七。态、见证及部分转置是以两个八元索引的有序对作行列标记的复矩阵。",
+        "evidence": {
+          "audit_sha256": "2d42d1260a1aadf58a5b7d7e15db81a3a01888659f81a73d2c584f0886b93b42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05280da4da51211a2519b1324167b085a9d571e6349eb231f86216e51a89030d"
+        },
+        "nonvacuity": "八是素数幂，论文第一节记载此类维数存在完备的相互无偏基，可选出三基并把首基设为计算基。归一的单位矩阵满足态约束。严格负期望仍须由同一候选态实现。",
+        "preparer": "site-publication-b3c96c5e9b6e669db77e3c2e0eae05ce13c5d989",
+        "reviewer": "site-review-w8DuZwtrpVd4QmmDpbiJSMMyBK7dATfUthH1cyHAhY8",
+        "source_sha256": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0",
+        "target_digest": "e55436fe0a22816cc9a265d56a732f8a0096a3f0052993690d94b634c4a70a42"
+      },
       "source": {
         "authors": [
           "Trureturing"
@@ -34,7 +58,7 @@
         "revision": "b3c96c5e9b6e669db77e3c2e0eae05ce13c5d989",
         "sha256": "ca4cf6b051258e4c91065d15fca9621f3ad3daf0ea4b4697abfcecb6227648e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e55436fe0a22816cc9a265d56a732f8a0096a3f0052993690d94b634c4a70a42"
     }
   }
