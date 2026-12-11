@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020157-4CB6-ThreeMutuallyUnbiasedBasesDetectBoundEntanglementDimensionEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For local dimension $d=8$, does there exist a family $\\mathcal M_3=(B_0,B_1,B_2)$ of three pairwise mutually unbiased orthonormal bases of $\\mathbb C^8$, a shift $s\\in\\mathbb Z/8\\mathbb Z$, and a density matrix $\\rho$ on $\\mathbb C^8\\otimes\\mathbb C^8$ with positive partial transpose such that\n$$\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?$$\nUse the shifted witness of Bae, Bera, Chruściński, Hiesmayr and McNulty defined below.",
+          "title": "Can three mutually unbiased bases detect bound entanglement in dimension eight?",
+          "value": "The question asks whether the shifted witness can detect a PPT entangled state in dimension eight with exactly three measurement bases. An affirmative answer would improve the existing upper bound of four on the minimum. A negative answer would exclude every triple and every modular shift."
+        },
+        "zh": {
+          "statement": "设局部维数 $d=8$。是否存在 $\\mathbb C^8$ 中三组两两相互无偏的标准正交基 $\\mathcal M_3=(B_0,B_1,B_2)$、一个移位 $s\\in\\mathbb Z/8\\mathbb Z$ 以及 $\\mathbb C^8\\otimes\\mathbb C^8$ 上部分转置为正的密度矩阵 $\\rho$，使得\n$$\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?$$\n采用下文定义的 Bae、Bera、Chruściński、Hiesmayr 和 McNulty 的移位见证算符。",
+          "title": "八维系统中的三组相互无偏基能否检测束缚纠缠？",
+          "value": "本题研究在局部维数为八时，移位见证算符能否仅用三组测量基检测某个 PPT 纠缠态。肯定答案将把已知最小基数的上界从四降至三或更低，否定答案则排除所有三基族与所有模移位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joonwoo Bae",
+          "Anindita Bera",
+          "Dariusz Chruściński",
+          "Beatrix C. Hiesmayr",
+          "Daniel McNulty"
+        ],
+        "locator": "ArXiv version two, Section VIII, Conjecture 1, and Section IX, page eight, the general minimum question. Section II, page three, equations two through four, defines the witness. The exact follow-up appears in the fixed TrureTuring dossier, Triage, the item on three bases in dimension eight.",
+        "path": "README.md",
+        "prior_credit": "Bae, Bera, Chruściński, Hiesmayr and McNulty formulate the general minimum problem and define the shifted witness. The TrureTuring dossier records this specific unresolved follow-up after its four-basis counterexample to Conjecture 1 in dimension eight. The certified four-basis construction supplies an upper bound of four on the minimum. The cited fixed result leaves the three-basis existence question unresolved.",
+        "revision": "29ff942ee239bce651aac0356657abe120fed4a2",
+        "sha256": "566b91b2e0a222d4462dbff8407cb2cb9a7e24ac60beab129a4ee1acf2201bd3"
+      },
+      "state": "preparing",
+      "target_digest": "e55436fe0a22816cc9a265d56a732f8a0096a3f0052993690d94b634c4a70a42"
+    }
+  }
 }
