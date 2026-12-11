@@ -33,3 +33,19 @@ The portal freezes the statement below and registers the exact [Lean target](../
     where the second-factor partial transpose in the computational product basis has entries
     $$\rho^\Gamma_{(i,j),(k,l)}=\rho_{(i,l),(k,j)}\qquad(0\le i,j,k,l<8).$$
     The original separable-state bound for the witness ensures that the strict negative expectation detects entanglement. The shift, the two additional bases, and the PPT state are all existentially quantified.
+
+## Source attribution
+
+Authors: Trureturing
+
+Location: Trureturing, Four MUBs detect a PPT state in dimension eight, fixed dossier, Triage, lines 172 to 174, the question about three bases in dimension eight. The general minimum question is in Section IX, page eight of the cited paper.
+
+Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty posed the general minimum question and defined the shifted witness. The Trureturing dossier records the three-basis follow-up and the four-basis construction that supplies an upper bound of four.
+
+Previous manuscript commit: `29ff942ee239bce651aac0356657abe120fed4a2`
+
+## 中文题面
+
+设局部维数 $d=8$。是否存在 $\mathbb C^8$ 中三组两两相互无偏的标准正交基 $\mathcal M_3=(B_0,B_1,B_2)$、一个移位 $s\in\mathbb Z/8\mathbb Z$ 以及 $\mathbb C^8\otimes\mathbb C^8$ 上部分转置为正的密度矩阵 $\rho$，使得
+$$\operatorname{Re}\operatorname{Tr}\bigl(W^\Gamma(\mathcal M_3,s)\rho\bigr)<0?$$
+采用下文定义的 Bae、Bera、Chruściński、Hiesmayr 和 McNulty 的移位见证算符。
